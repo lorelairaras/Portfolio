@@ -1,144 +1,60 @@
-# Lorelai Raras - Portfolio
+# Lorelai Raras — Portfolio
 
-Welcome to my portfolio — a curated space where creativity, systems thinking, and technology come together.
+My personal site: a storybook-style portfolio where each section turns like a page. Built around a Y2K-inspired design — starfield, window-chrome panels, pixel accents — kept clean enough for recruiters.
 
-This portfolio reflects more than just what I know today. It represents how I think, how I work, and the kind of value I aim to bring to teams, projects, and ideas that matter. If you're looking for someone who is curious, adaptable, analytical, and committed to building meaningful work, you're in the right place.
+**Live:** https://lorelairaras.github.io/Portfolio/
 
----
+## Stack
 
-## About Me
+- **React 18** — component-driven sections
+- **Vite** — dev server and build, two entries (`index.html`, `resume.html`)
+- **Tailwind CSS** — utility styling plus a custom retro layer in `src/index.css`
+- **anime.js** — entrance and page-flip animations
+- **GitHub Actions** — builds and deploys `dist/` to GitHub Pages
 
-I’m **Lorelai Raras**, a BS Information Technology graduate from Saint Louis University and an aspiring **Business System Analyst** with a growing foundation in development, documentation, research, and workflow improvement.
+## Structure
 
-I’m especially interested in the space where **business needs meet practical technical solutions** — whether that means analyzing workflows, supporting product ideas, documenting systems clearly, assisting with design, or contributing to projects through development and structured problem-solving.
+```
+src/
+  data/content.js      ← all copy lives here (edit content without touching components)
+  components/          ← one component per section + effects (cursor, background, sigils)
+  hooks/               ← useTheme (dark/light), useReveal (scroll fade-in)
+  resume/              ← the /resume.html page, rendered from the same content data
+```
 
-What makes me different is the way I combine:
-- **analytical thinking**
-- **creative perspective**
-- **adaptability**
-- **clear communication**
-- and a genuine drive to keep learning
+## Features
 
-I’m the kind of person who looks beyond tasks and asks:
-**How can this be clearer, better, more useful, and more meaningful?**
+- Storybook navigation on desktop: mouse wheel and arrow keys flip pages horizontally; mobile keeps normal vertical scroll
+- Dark mode starfield with subtle scanlines; light mode pastel — follows OS preference, toggleable
+- Pixel-art cursor with a grunge sketch-ring follower; theme-matched text selection
+- Boot splash (`loading lorelai_raras.exe…`) once per session
+- Contact form (Formspree, with a mailto fallback until the form ID is set)
+- Resume as a page within the site (`/resume.html`) plus a downloadable PDF
+- 24 Google/Coursera certifications, each linking to its verified credential
+- Custom 404 (crashed-window style), pixel favicon, branded OG share image
+- SEO: sitemap.xml, robots.txt, JSON-LD structured data
+- Print-friendly resume page (Ctrl+P gives a clean black-on-white one-pager)
+- Mobile hamburger navigation
+- Respects `prefers-reduced-motion`; keyboard focus styles throughout
 
-As I continue growing in areas like business systems analysis, product thinking, frontend development, design support, and data-related work, I aim to become someone teams can rely on not only for execution, but also for insight, initiative, and thoughtful collaboration.
+## One-time setup
 
----
+- **Contact form** — create a free form at [formspree.io](https://formspree.io) and paste its ID into `contactForm.formspreeId` in `src/data/content.js`. Until then the form opens the visitor's email client instead.
+- **Project screenshots** — drop 16:9 PNGs into `public/projects/` and point each project's `shot` field at them.
+- **Analytics** — sign up free at [goatcounter.com](https://www.goatcounter.com), then uncomment the GoatCounter script in `index.html` and replace `YOURCODE`.
 
-## Why This Portfolio Matters
+## Run locally
 
-This portfolio is a reflection of my potential, my work ethic, and the direction I’m intentionally building toward.
+```
+npm install
+npm run dev
+```
 
-It showcases my interest in:
-- solving problems through structure and creativity
-- turning ideas into practical outputs
-- supporting teams with both technical and organizational skills
-- growing into roles where I can create measurable value
+## Deploy
 
-I may still be early in my journey, but I bring something powerful to the table:
-**the mindset, discipline, and curiosity of someone worth investing in.**
-
----
-
-## Skills
-
-### Development & Analysis
-- JavaScript
-- TypeScript
-- Python
-- SQL / MySQL
-- Power BI
-- Excel / Google Sheets
-
-### Frameworks & Technical Tools
-- React
-- Git / GitHub / Bitbucket
-- Tailwind CSS
-- Vite
-- Cisco Packet Tracer
-
-### Design, Productivity & Documentation
-- Figma
-- Lucidchart
-- Canva
-- Microsoft Office
-- Google Workspace
-- Notion
-- Jira
-- Confluence
-- ClickUp
-- Miro
-
-### AI & Modern Workflows
-- ChatGPT
-- Claude
-- Google Gemini
-- Microsoft Copilot
-- Perplexity AI
-- Notion AI
-
-### Business & Systems Skills
-- Requirement Gathering
-- Process & Workflow Analysis
-- Documentation
-- Research & Analysis
-- Stakeholder Communication
-- Reporting & KPI Analysis
-- Problem Solving
-- Product Support
-- Agile / Scrum Collaboration
-
-### Personal Strengths
-- Communication & Collaboration
-- Detail-Oriented & Organized
-- Adaptable & Deadline-Conscious
-- Analytical & Critical Thinking
-- Continuous Learning
-- Initiative & Curiosity
-
----
-
-## What You’ll Find Here
-
-Inside this portfolio, you’ll find work and projects that reflect my growing strengths in:
-- systems thinking
-- frontend development
-- documentation
-- workflow improvement
-- research
-- design support
-- creative problem-solving
-
-Each piece represents not just what I built, but how I approach challenges, learn quickly, and turn ideas into something useful.
-
----
-
-## Open To Opportunities
-
-I’m open to opportunities where I can contribute, grow, and create real value, including:
-
-- Business System Analyst roles
-- Product or Project Support roles
-- Research-related work
-- Data-related work
-- Design support or creative support roles
-- Virtual Assistant / Graphic Design VA opportunities
-- Volunteer opportunities within my skill set
-
-I’m open to **Hybrid**, **Remote**, and **On-site** work setups.
-
----
+Push to `main` — the workflow in `.github/workflows/deploy.yml` builds and publishes to GitHub Pages.
+(One-time setup: repo Settings → Pages → Source → "GitHub Actions".)
 
 ## Contact
 
-If my background, mindset, or work speaks to what you're looking for, I’d love to connect.
-
-- **Email:** [lorelairaras@gmail.com](mailto:lorelairaras@gmail.com)
-- **Phone:** +63 962 255 8343
-- **GitHub:** [github.com/lorelairaras](https://github.com/lorelairaras)
-- **LinkedIn:** [linkedin.com/in/lorelai-raras](https://linkedin.com/in/lorelai-raras/)
-
----
-
-© 2026 Lorelai Mei Raras
+lorelairaras@gmail.com · [LinkedIn](https://linkedin.com/in/lorelai-raras/) · [GitHub](https://github.com/lorelairaras)

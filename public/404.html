@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>404 — page not found</title>
+  <link rel="icon" type="image/svg+xml" href="/Portfolio/favicon.svg" />
+  <link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      margin: 0; min-height: 100vh; display: grid; place-items: center;
+      background: #09090d; font-family: "Silkscreen", monospace; color: #eee;
+      background-image: radial-gradient(1px 1px at 40px 60px, #fff8, transparent),
+        radial-gradient(1px 1px at 200px 150px, #ff66b3cc, transparent),
+        radial-gradient(2px 2px at 320px 80px, #ffd1e8aa, transparent);
+      background-size: 380px 200px;
+    }
+    .crash {
+      width: min(480px, 90vw); border: 2px solid #ff007f; border-radius: 8px;
+      box-shadow: 8px 8px 0 #ff007f38; background: #0e0e14; overflow: hidden;
+    }
+    .bar {
+      display: flex; justify-content: space-between; padding: 8px 14px;
+      background: linear-gradient(90deg, #ff007f, #b00055); color: #fff; font-size: 13px;
+    }
+    .body { padding: 28px 24px; font-size: 14px; line-height: 1.8; }
+    .err { color: #ff66b3; }
+    a.btn {
+      display: inline-block; margin-top: 18px; padding: 10px 18px; color: #fff;
+      background: #ff007f; border-radius: 6px; text-decoration: none;
+      box-shadow: 4px 4px 0 #ff007f44;
+    }
+    a.btn:hover { transform: translate(2px,2px); box-shadow: 2px 2px 0 #ff007f44; }
+  </style>
+</head>
+<body>
+  <div class="crash" role="alert">
+    <div class="bar"><span>error.exe</span><span>— ▢ ✕</span></div>
+    <div class="body">
+      <p class="err">⚠ lorelai_raras.exe has stopped responding</p>
+      <p>The page you were looking for was moved, deleted, or never existed. (404)</p>
+      <a class="btn" href="/Portfolio/">⟵ restart portfolio</a>
+    </div>
+  </div>
+</body>
+</html>

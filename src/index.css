@@ -1,0 +1,599 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+  --cursor-pixel: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2234%22%20viewBox%3D%220%200%2012%2017%22%20shape-rendering%3D%22crispEdges%22%3E%3Crect%20x%3D%220%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231a1a1a%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231a1a1a%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231a1a1a%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231a1a1a%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23ff66b3%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231a1a1a%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231a1a1a%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23ff66b3%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23ff66b3%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231a1a1a%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231a1a1a%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23ff66b3%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23ff66b3%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23ff66b3%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231a1a1a%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231a1a1a%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23ff66b3%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23ff66b3%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23ff66b3%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23ff66b3%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231a1a1a%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%226%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231a1a1a%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%226%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23ff66b3%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%226%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23ff66b3%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%226%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23ff66b3%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%226%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23ff66b3%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%226%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23ff66b3%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%226%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231a1a1a%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%227%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231a1a1a%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%227%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23ff66b3%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%227%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23ff66b3%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%227%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23ff66b3%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%227%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23ff66b3%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%227%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23ff66b3%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%227%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23ff66b3%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%227%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231a1a1a%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%228%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231a1a1a%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%228%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23ff66b3%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%228%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23ff66b3%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%228%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23ff66b3%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%228%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23ff66b3%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%228%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23ff66b3%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%228%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23ff66b3%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%228%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23ff66b3%22%2F%3E%3Crect%20x%3D%228%22%20y%3D%228%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231a1a1a%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%229%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231a1a1a%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%229%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23ff66b3%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%229%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23ff66b3%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%229%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23ff66b3%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%229%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23ff66b3%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%229%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23ff66b3%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%229%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23ff66b3%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%229%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23ff66b3%22%2F%3E%3Crect%20x%3D%228%22%20y%3D%229%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23ff66b3%22%2F%3E%3Crect%20x%3D%229%22%20y%3D%229%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231a1a1a%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%2210%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231a1a1a%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%2210%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23ff66b3%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%2210%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23ff66b3%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%2210%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23ff66b3%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%2210%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23ff66b3%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%2210%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23ff66b3%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%2210%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231a1a1a%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%2210%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231a1a1a%22%2F%3E%3Crect%20x%3D%228%22%20y%3D%2210%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231a1a1a%22%2F%3E%3Crect%20x%3D%229%22%20y%3D%2210%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231a1a1a%22%2F%3E%3Crect%20x%3D%2210%22%20y%3D%2210%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231a1a1a%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%2211%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231a1a1a%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%2211%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23ff66b3%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%2211%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23ff66b3%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%2211%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231a1a1a%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%2211%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23ff66b3%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%2211%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23ff66b3%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%2211%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231a1a1a%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%2212%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231a1a1a%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%2212%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23ff66b3%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%2212%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231a1a1a%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%2212%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231a1a1a%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%2212%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23ff66b3%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%2212%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23ff66b3%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%2212%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231a1a1a%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%2213%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231a1a1a%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%2213%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231a1a1a%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%2213%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231a1a1a%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%2213%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23ff66b3%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%2213%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23ff66b3%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%2213%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231a1a1a%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%2214%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231a1a1a%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%2214%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231a1a1a%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%2214%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23ff66b3%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%2214%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23ff66b3%22%2F%3E%3Crect%20x%3D%228%22%20y%3D%2214%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231a1a1a%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%2215%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231a1a1a%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%2215%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23ff66b3%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%2215%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23ff66b3%22%2F%3E%3Crect%20x%3D%228%22%20y%3D%2215%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231a1a1a%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%2216%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231a1a1a%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%2216%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%231a1a1a%22%2F%3E%3C%2Fsvg%3E") 1 1;
+}
+
+body {
+  font-family: "Inter", sans-serif;
+  background:
+    radial-gradient(circle at top left, rgba(255, 0, 127, 0.06), transparent 28%),
+    radial-gradient(circle at bottom center, rgba(176, 0, 85, 0.07), transparent 30%),
+    #fdf7fb;
+  cursor: var(--cursor-pixel), auto;
+}
+
+/* y2k starfield (dark mode) */
+html.dark body {
+  background-color: #050507;
+  background-image:
+    radial-gradient(1px 1px at 25px 35px, rgba(255, 255, 255, 0.8), transparent),
+    radial-gradient(1px 1px at 110px 90px, rgba(255, 102, 179, 0.9), transparent),
+    radial-gradient(1.5px 1.5px at 200px 50px, rgba(255, 255, 255, 0.6), transparent),
+    radial-gradient(1px 1px at 280px 140px, rgba(255, 0, 127, 0.8), transparent),
+    radial-gradient(1px 1px at 60px 170px, rgba(255, 255, 255, 0.5), transparent),
+    radial-gradient(1.5px 1.5px at 340px 100px, rgba(255, 209, 232, 0.7), transparent),
+    radial-gradient(circle at top left, rgba(255, 0, 127, 0.10), transparent 30%),
+    radial-gradient(circle at bottom right, rgba(176, 0, 85, 0.12), transparent 32%);
+  background-size: 380px 200px, 380px 200px, 380px 200px, 380px 200px, 380px 200px, 380px 200px, 100% 100%, 100% 100%;
+}
+
+/* faint crt scanlines, dark mode only */
+html.dark body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 70;
+  background: repeating-linear-gradient(to bottom, transparent 0 2px, rgba(255, 255, 255, 0.022) 2px 4px);
+}
+
+.font-pixel {
+  font-family: "Silkscreen", "Inter", sans-serif;
+}
+
+a,
+button,
+summary,
+label {
+  cursor: var(--cursor-pixel), pointer;
+}
+
+/* text selection matches the theme */
+::selection {
+  background: #ff007f;
+  color: #fff;
+}
+
+::-moz-selection {
+  background: #ff007f;
+  color: #fff;
+}
+
+/* page chrome shouldn't get caught in drag-selects */
+.win-bar,
+.win-title,
+.ticker,
+.book-controls,
+.section-divider {
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* hand the cursor back on touch devices / reduced motion */
+@media (max-width: 768px), (prefers-reduced-motion: reduce) {
+  body {
+    cursor: auto;
+  }
+  .cursor-dot,
+  .cursor-ring,
+  .cursor-trail {
+    display: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-floaty,
+  .animate-twinkle,
+  .animate-pulseGlow,
+  .sparkle,
+  .ticker-track {
+    animation: none !important;
+  }
+}
+
+.glass {
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-radius: 0.75rem;
+}
+
+html.dark .glass {
+  background: rgba(16, 16, 22, 0.82);
+}
+
+/* y2k window chrome */
+.win {
+  background: rgba(255, 255, 255, 0.85);
+  border: 2px solid rgba(255, 0, 127, 0.55);
+  border-radius: 0.5rem;
+  box-shadow: 6px 6px 0 rgba(255, 0, 127, 0.22);
+  overflow: hidden;
+}
+
+html.dark .win {
+  background: rgba(14, 14, 20, 0.88);
+}
+
+.win-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.4rem 0.9rem;
+  font-family: "Silkscreen", sans-serif;
+  font-size: 0.8rem;
+  letter-spacing: 0.04em;
+  color: #fff;
+  background: linear-gradient(90deg, #ff007f, #b00055);
+  border-bottom: 2px solid rgba(255, 0, 127, 0.55);
+  user-select: none;
+}
+
+.win-btns {
+  opacity: 0.85;
+  letter-spacing: 0.35em;
+}
+
+/* section headings styled as window title bars */
+.win-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  font-family: "Silkscreen", sans-serif;
+  font-size: 1.05rem;
+  color: #fff;
+  background: linear-gradient(90deg, #ff007f, #b00055);
+  border: 2px solid rgba(255, 0, 127, 0.55);
+  border-radius: 0.5rem;
+  box-shadow: 4px 4px 0 rgba(255, 0, 127, 0.22);
+  padding: 0.55rem 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.win-title::after {
+  content: "— ▢ ✕";
+  font-size: 0.8rem;
+  letter-spacing: 0.35em;
+  opacity: 0.85;
+  white-space: nowrap;
+}
+
+.retro-link {
+  color: #d9006c;
+  text-decoration: underline;
+  text-decoration-style: dotted;
+  text-underline-offset: 3px;
+}
+
+html.dark .retro-link {
+  color: #ff66b3;
+}
+
+.retro-link:hover {
+  background: rgba(255, 0, 127, 0.14);
+}
+
+.retro-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: "Silkscreen", sans-serif;
+  font-size: 0.85rem;
+  color: #fff;
+  background: linear-gradient(180deg, #ff3399, #ff007f);
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  outline: 2px solid rgba(255, 0, 127, 0.55);
+  border-radius: 0.4rem;
+  box-shadow: 4px 4px 0 rgba(255, 0, 127, 0.3);
+  padding: 0.55rem 1rem;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.retro-btn:hover {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 rgba(255, 0, 127, 0.3);
+}
+
+/* skill ticker under the header */
+.ticker {
+  overflow: hidden;
+  white-space: nowrap;
+  border-top: 1px solid rgba(255, 102, 179, 0.35);
+  border-bottom: 1px solid rgba(255, 102, 179, 0.35);
+  background: rgba(255, 0, 127, 0.06);
+  font-family: "Silkscreen", sans-serif;
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  color: #d9006c;
+}
+
+html.dark .ticker {
+  color: #ff9dce;
+}
+
+.ticker-track {
+  display: inline-block;
+  padding: 0.45rem 0;
+  animation: ticker 28s linear infinite;
+}
+
+.ticker:hover .ticker-track {
+  animation-play-state: paused;
+}
+
+@keyframes ticker {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.sparkle {
+  position: absolute;
+  border-radius: 9999px;
+  background: rgba(255, 102, 179, 0.8);
+  box-shadow: 0 0 16px rgba(255, 102, 179, 0.55);
+  animation: twinkle 4s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.section-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin: 2rem 0 0;
+  color: rgba(255, 102, 179, 0.8);
+}
+
+.sigil {
+  width: 220px;
+  height: auto;
+  filter: drop-shadow(0 0 6px rgba(255, 0, 127, 0.55));
+}
+
+.hover-card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+  border: 1.5px solid rgba(255, 0, 127, 0.22);
+  box-shadow: 5px 5px 0 rgba(255, 0, 127, 0.14);
+}
+
+.hover-card:hover {
+  transform: translate(-3px, -3px);
+  box-shadow: 8px 8px 0 rgba(255, 0, 127, 0.22);
+  border-color: rgba(255, 102, 179, 0.5);
+}
+
+.hero-grid {
+  background-image:
+    linear-gradient(rgba(0, 0, 0, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 0, 0, 0.035) 1px, transparent 1px);
+  background-size: 34px 34px;
+}
+
+html.dark .hero-grid {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+}
+
+.text-gradient {
+  background: linear-gradient(90deg, #d9468b 0%, #ff3399 45%, #ff007f 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+html.dark .text-gradient {
+  background: linear-gradient(90deg, #ffd1e8 0%, #ff66b3 45%, #ff007f 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.badge-glow {
+  box-shadow: 0 0 0 1px rgba(255, 102, 179, 0.16), 0 0 18px rgba(255, 0, 127, 0.08);
+}
+
+.tool-icon {
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+  border: 1.5px solid rgba(255, 0, 127, 0.22);
+  box-shadow: 4px 4px 0 rgba(255, 0, 127, 0.14);
+}
+
+.tool-icon:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 rgba(255, 0, 127, 0.22);
+  border-color: rgba(255, 102, 179, 0.5);
+}
+
+.floating-dock {
+  position: fixed;
+  top: 50%;
+  right: 22px;
+  transform: translateY(-50%);
+  z-index: 60;
+}
+
+@media (max-width: 1024px) {
+  .floating-dock {
+    display: none;
+  }
+}
+
+.cursor-dot,
+.cursor-ring,
+.cursor-trail {
+  pointer-events: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  border-radius: 9999px;
+  z-index: 9999;
+  transform: translate(-50%, -50%);
+}
+
+.cursor-ring {
+  width: 44px;
+  height: 44px;
+  color: rgba(255, 102, 179, 0.75);
+  filter: drop-shadow(0 0 7px rgba(255, 0, 127, 0.45));
+}
+
+.cursor-ring svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.cursor-trail {
+  font-family: "Silkscreen", sans-serif;
+  font-size: 9px;
+  line-height: 1;
+  color: rgba(255, 102, 179, 0.7);
+  text-shadow: 0 0 8px rgba(255, 0, 127, 0.5);
+  width: auto;
+  height: auto;
+  background: none;
+  border-radius: 0;
+}
+
+.quote-glow {
+  background: linear-gradient(135deg, rgba(255, 0, 127, 0.12), rgba(255, 255, 255, 0.18));
+}
+
+html.dark .quote-glow {
+  background: linear-gradient(135deg, rgba(255, 0, 127, 0.12), rgba(255, 255, 255, 0.03));
+}
+
+.nav-link.active {
+  color: #ec4899;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-style: dotted;
+}
+
+html.dark .nav-link.active {
+  color: #f9a8d4;
+}
+
+/* ── storybook: horizontal page-flip layout on desktop ── */
+@media (min-width: 1024px) {
+  .book {
+    display: flex;
+    flex-direction: row;
+    overflow-x: auto;
+    overflow-y: hidden;
+    height: 100vh;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+
+  .book::-webkit-scrollbar {
+    display: none;
+  }
+
+  .book-page {
+    min-width: 100vw;
+    width: 100vw;
+    height: 100vh;
+    overflow-y: auto;
+    overflow-x: hidden;
+    scroll-snap-align: start;
+    padding: 9rem 0 4rem;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 0, 127, 0.4) transparent;
+  }
+
+  .book-controls {
+    display: flex;
+  }
+}
+
+@media (max-width: 1023.98px) {
+  .book-page {
+    padding-top: 1rem;
+  }
+
+  .book-controls {
+    display: none;
+  }
+}
+
+.book-controls {
+  position: fixed;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 60;
+  align-items: center;
+  gap: 0.9rem;
+  font-family: "Silkscreen", sans-serif;
+  font-size: 0.8rem;
+  color: #d9006c;
+  padding: 0.4rem 1rem;
+  border: 2px solid rgba(255, 0, 127, 0.45);
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.8);
+  box-shadow: 4px 4px 0 rgba(255, 0, 127, 0.2);
+}
+
+html.dark .book-controls {
+  background: rgba(14, 14, 20, 0.85);
+  color: #ff9dce;
+}
+
+.book-controls button {
+  padding: 0 0.35rem;
+  transition: transform 0.15s ease;
+}
+
+.book-controls button:hover {
+  transform: scale(1.25);
+}
+
+/* visible keyboard focus */
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible {
+  outline: 2px solid rgba(255, 0, 127, 0.65);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* boot splash */
+.boot-splash {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  background: #09090d;
+}
+
+.boot-bar {
+  height: 14px;
+  border: 2px solid rgba(255, 0, 127, 0.6);
+  border-radius: 4px;
+  overflow: hidden;
+  background: rgba(255, 0, 127, 0.08);
+}
+
+.boot-bar-fill {
+  height: 100%;
+  width: 0%;
+  background: repeating-linear-gradient(90deg, #ff007f 0 10px, #ff66b3 10px 20px);
+}
+
+/* project screenshots framed as little browser windows */
+.shot-frame {
+  border: 2px solid rgba(255, 0, 127, 0.45);
+  border-radius: 0.5rem;
+  overflow: hidden;
+  box-shadow: 4px 4px 0 rgba(255, 0, 127, 0.18);
+  margin-bottom: 1rem;
+}
+
+.shot-frame .shot-bar {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.25rem 0.7rem;
+  font-family: "Silkscreen", sans-serif;
+  font-size: 0.62rem;
+  color: #fff;
+  background: linear-gradient(90deg, #ff007f, #b00055);
+}
+
+.shot-frame img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  object-position: top;
+}
+
+/* certification cards: rotating disclosure arrow */
+.det-arrow {
+  display: inline-block;
+  font-size: 0.7rem;
+  transition: transform 0.25s ease;
+  color: rgba(255, 0, 127, 0.8);
+}
+
+details[open] .det-arrow {
+  transform: rotate(90deg);
+}
+
+details summary::-webkit-details-marker {
+  display: none;
+}
+
+/* ── print: resume.html becomes a clean one-pager ── */
+@media print {
+  body,
+  html.dark body {
+    background: #fff !important;
+    cursor: auto;
+    color: #111;
+  }
+
+  html.dark body::after {
+    display: none;
+  }
+
+  .no-print,
+  .cursor-ring,
+  .cursor-trail,
+  .sigil,
+  .section-divider {
+    display: none !important;
+  }
+
+  .win,
+  html.dark .win {
+    background: #fff;
+    border: 1px solid #bbb;
+    box-shadow: none;
+    break-inside: avoid;
+  }
+
+  .win-bar {
+    background: #eee;
+    color: #111;
+    border-bottom: 1px solid #bbb;
+  }
+
+  .win-btns {
+    display: none;
+  }
+
+  .text-gradient {
+    background: none;
+    -webkit-background-clip: initial;
+    background-clip: initial;
+    color: #111 !important;
+  }
+
+  .retro-link {
+    color: #111;
+    text-decoration: none;
+  }
+
+  .retro-link::after {
+    content: "";
+  }
+
+  * {
+    color: #111 !important;
+    text-shadow: none !important;
+    box-shadow: none !important;
+  }
+
+  a[href^="http"]:not(.no-href)::after {
+    content: "";
+  }
+}
