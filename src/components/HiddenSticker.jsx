@@ -1,10 +1,13 @@
 import { useEffect, useState } from "react";
 import { collect, getFound } from "../lib/stickers";
 import { stickers } from "../data/stickers";
+import Sticker from "./Sticker";
 
 /**
- * A small sparkle that gives the visitor a collectible sticker.
- * It's a real button (keyboard + screen-reader reachable) but visually quiet.
+ * A small collectible sticker stuck somewhere on the page. Clicking it
+ * "peels" it off into the visitor's sticker book (see the playground),
+ * leaving a faint outline behind. It's a real button, so it works with
+ * keyboard and screen readers too.
  */
 export default function HiddenSticker({ id, className = "" }) {
   const sticker = stickers.find((s) => s.id === id);
@@ -34,16 +37,17 @@ export default function HiddenSticker({ id, className = "" }) {
         type="button"
         onClick={onClick}
         className={`hidden-sticker ${found ? "is-found" : ""}`}
-        aria-label={found ? `${sticker.name} sticker (already collected)` : "A small sparkle — click to collect a sticker"}
-        title={found ? "collected ✓" : "✦"}
+        aria-label={found ? `${sticker.name} sticker (already in your sticker book)` : `${sticker.name} sticker — peel it off to collect it`}
+        title={found ? "already in your sticker book" : "peel me off!"}
       >
-        <span aria-hidden="true">✦</span>
+        <Sticker sticker={sticker} />
       </button>
       <span role="status" className="sticker-toast-region">
         {toast && (
           <span className="sticker-toast">
+            <Sticker sticker={sticker} className="shrink-0" />
             <span>
-              sticker found: {sticker.symbol} {sticker.name} —{" "}
+              {sticker.name} sticker collected —{" "}
               <a className="retro-link" href="./playground.html">see your sticker book</a>
             </span>
             <button type="button" className="sticker-toast-close" onClick={() => setToast(false)} aria-label="Dismiss">

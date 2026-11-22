@@ -3,6 +3,7 @@ import SubpageShell from "../../components/SubpageShell";
 import { stickers } from "../../data/stickers";
 import { getBoard, getFound, onFound, saveBoard } from "../../lib/stickers";
 import { play } from "../../lib/sound";
+import Sticker from "../../components/Sticker";
 
 const byId = Object.fromEntries(stickers.map((s) => [s.id, s]));
 const uid = () => Math.random().toString(36).slice(2, 10);
@@ -90,11 +91,11 @@ function StickerBoard({ found }) {
           <button
             key={piece.uid}
             type="button"
-            className="sticker-piece"
+            className={`sticker-piece ${selected === piece.uid ? "is-selected" : ""}`}
             style={{
               left: `${piece.x * 100}%`,
               top: `${piece.y * 100}%`,
-              transform: `translate(-50%, -50%) rotate(${piece.r}deg)${selected === piece.uid ? " scale(1.1)" : ""}`,
+              transform: `translate(-50%, -50%)${selected === piece.uid ? " scale(1.1)" : ""}`,
               zIndex: selected === piece.uid ? 2 : 1,
             }}
             aria-label={`${byId[piece.id].name} sticker. Arrow keys move it, Delete removes it.`}
@@ -102,7 +103,7 @@ function StickerBoard({ found }) {
             onKeyDown={(e) => onKeyDown(e, piece)}
             onFocus={() => setSelected(piece.uid)}
           >
-            <span aria-hidden="true">{byId[piece.id].symbol}</span>
+            <Sticker sticker={byId[piece.id]} tilt={piece.r} />
           </button>
         ))}
       </div>
@@ -123,8 +124,8 @@ export default function PlaygroundPage() {
     <SubpageShell current="playground" windowTitle="playground.exe">
       <h1 className="font-gothic text-4xl sm:text-5xl text-gradient leading-tight">Playground</h1>
       <p className="text-gray-700 dark:text-gray-300 mt-2 mb-8 max-w-2xl">
-        Little sparkles <span aria-hidden="true">✦</span> are hidden around the site. Click one to collect a sticker, then decorate
-        the corkboard. Totally optional — nothing important lives here. <span aria-hidden="true">(｡•̀ᴗ-)✧</span>
+        Little stickers are stuck around the site. Click one to peel it off into your sticker book, then decorate the
+        corkboard. Totally optional — nothing important lives here. <span aria-hidden="true">(｡•̀ᴗ-)✧</span>
       </p>
 
       <section aria-labelledby="book-title" className="mb-10">
@@ -137,7 +138,9 @@ export default function PlaygroundPage() {
             const has = found.includes(s.id);
             return (
               <li key={s.id} className={`p-4 text-center ${has ? "glass hover-card rounded-[1rem]" : "sticker-slot"}`}>
-                <p className="text-2xl text-pink-600 dark:text-pink-300 mb-1" aria-hidden="true">{has ? s.symbol : "?"}</p>
+                <p className="min-h-[3.5rem] flex items-center justify-center mb-2" aria-hidden="true">
+                  {has ? <Sticker sticker={s} className="sticker-big" /> : <span className="text-2xl text-pink-600 dark:text-pink-300">?</span>}
+                </p>
                 <p className="text-sm font-semibold text-gray-800 dark:text-gray-200">{has ? s.name : "Not found yet"}</p>
                 {!has && <p className="text-xs text-gray-700 dark:text-gray-400 mt-1">Hint: {s.where}</p>}
               </li>
