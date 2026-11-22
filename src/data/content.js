@@ -1,15 +1,37 @@
 // ─────────────────────────────────────────────────────────────
-// All site content lives here, separated from presentation —
-// edit this file to update the site without touching components.
+// All professional site content lives here, separated from
+// presentation — edit this file to update the site without
+// touching components. Personal / scrapbook content lives in
+// garden.js, guestbook.js and changelog.js next to this file.
+//
+// Source of truth: public/LorelaiRaras-Resume.pdf. When the PDF
+// changes, update this file so the site and the PDF never disagree.
 // ─────────────────────────────────────────────────────────────
 
 export const links = {
   email: "lorelairaras@gmail.com",
   github: "https://github.com/lorelairaras",
-  linkedin: "https://linkedin.com/in/lorelai-raras/",
+  linkedin: "https://linkedin.com/in/lorelai-raras",
   resume: "./resume.html",
-  resumePdf: "./Lorelai-Raras-Resume.pdf",
+  resumePdf: "./LorelaiRaras-Resume.pdf",
+  garden: "./garden.html",
+  guestbook: "./guestbook.html",
+  playground: "./playground.html",
+  home: "./index.html",
   profileRepo: "https://github.com/lorelairaras/lorelairaras",
+};
+
+export const profile = {
+  name: "Lorelai Mei Raras",
+  shortName: "Lorelai Raras",
+  role: "Business Systems Analyst",
+  company: "BEfied",
+  companyNote: "formerly Edufied Pte Ltd",
+  location: "Philippines",
+  timezone: "GMT+8",
+  pronouns: "she/her",
+  photo: "./profile-800.jpg",
+  avatar: "./profile-320.jpg",
 };
 
 export const nav = [
@@ -23,25 +45,32 @@ export const nav = [
   { id: "contact", label: "Contact" },
 ];
 
+// Separate pages (not storybook sections)
+export const pages = [
+  { href: links.resume, label: "Resume" },
+  { href: links.garden, label: "Garden" },
+  { href: links.guestbook, label: "Guestbook" },
+];
+
 export const hero = {
-  badges: ["Business System Analyst", "Systems & Documentation", "Front-End Development"],
-  greeting: "Hello, I’m",
+  badges: ["Business Systems Analyst", "Software Delivery", "Frontend Development"],
+  greeting: "Hi, I’m",
   name: "Lorelai Raras",
   tagline: [
-    { text: "I work where " },
-    { text: "business needs", highlight: true },
-    { text: " meet " },
-    { text: "technical solutions", highlight: true },
-    { text: " — requirements, systems documentation, and the front-end work to prototype them." },
+    { text: "A lot of my work happens between " },
+    { text: "an idea", highlight: true },
+    { text: " and " },
+    { text: "a working product", highlight: true },
+    { text: " — requirements, delivery coordination, testing, and a bit of frontend along the way." },
   ],
-  chips: ["requirements engineering", "UAT & QA support", "AI-assisted prototyping", "data & analytics"],
-  openTo: "Hybrid, Remote, On-site, and Volunteer opportunities",
-  interestedIn: "Business Systems, Product, Design Support, Research, Data, and Creative Work",
+  chips: ["requirements & specs", "delivery coordination", "QA / UAT", "frontend development"],
+  openTo: "Hybrid, remote, and on-site opportunities",
+  interestedIn: "Business systems, product delivery, QA, frontend, and data reporting",
   facts: [
     { label: "Pronouns", value: "she/her" },
     { label: "Based in", value: "Philippines (GMT+8)" },
-    { label: "Education", value: "BS Information Technology, Saint Louis University — Latin honors" },
-    { label: "Focus", value: "Business systems · front-end · data" },
+    { label: "Education", value: "BS Information Technology, Cum Laude — Saint Louis University, 2026" },
+    { label: "Now", value: "Business Systems Analyst at BEfied" },
   ],
 };
 
@@ -52,105 +81,132 @@ export const quote = {
 
 export const about = {
   paragraphs: [
-    [
-      { text: "I’m " },
-      { text: "Lorelai Raras", strong: true },
-      { text: ", a BS Information Technology graduate with Latin honors from Saint Louis University, working as a " },
-      { text: "Business System Analyst at Edufied", strong: true },
-      {
-        text: " — a remote SaaS/EdTech company where I sit between Product, Development, and QA.",
-      },
-    ],
-    [
-      {
-        text: "My job is making sure what gets built is what was actually needed. I turn stakeholder interviews into functional specifications, map workflows, coordinate UAT, and prototype requirements into testable interfaces before development begins.",
-      },
-    ],
-    [
-      { text: "Outside work I build front-end projects and study " },
-      { text: "data analytics and product thinking", strong: true },
-      {
-        text: ". This site is one of those projects — designed and developed end to end.",
-      },
-    ],
+    "Hi, I’m Lorelai! I’m a Business Systems Analyst with a background in Information Technology. A lot of my work happens between an idea and a working product, from understanding what people need and organizing requirements to coordinating development, testing, and getting systems ready for actual use.",
+    "I enjoy problem-solving, working with people, and figuring out how to make things easier to understand and use. Outside work, I like building websites, experimenting with different designs, and learning new things whenever something catches my interest.",
   ],
-  obsessions: [
-    { label: "Hobbies", value: "Listening to music, anime, manhwa, and novels" },
-    { label: "Currently learning", value: "Power BI, deeper SQL, Python for analysis, Three.js" },
-    { label: "Tools I reach for", value: "Claude, React, Figma, Notion, Power BI" },
+  offTheClock: [
+    { label: "Lifestyle & creative", value: "Music, concerts, photography, cooking, thrifting, reading, films, and documentaries" },
+    { label: "Outdoors", value: "Travel, hiking, swimming, and cycling" },
+    { label: "Currently learning", value: "Technical business analysis, data reporting, and frontend interactions" },
   ],
 };
 
-// From resume — condensed for the web
+// From resume — written for the web. Keep confidential client details out.
 export const experience = [
   {
-    role: "Business System Analyst",
-    company: "Edufied Pte Ltd",
-    meta: "Remote · SaaS / EdTech",
-    period: "Jan 2026 – Present",
+    role: "Business Systems Analyst",
+    company: "BEfied",
+    companyNote: "formerly Edufied Pte Ltd",
+    meta: "Singapore · Remote",
+    period: "May 2026 – Present",
     bullets: [
-      "Elicit and document business and system requirements through stakeholder interviews, process walkthroughs, and document review.",
-      "Maintain the team’s source-of-truth documentation: functional specs, workflow diagrams, process maps, user stories, and acceptance criteria used by Product, Dev, and QA.",
-      "Support Agile delivery — sprint planning, backlog refinement, reviews — tracking deliverables and blockers in Jira and Confluence.",
-      "Coordinate UAT: map test scenarios to requirements, track defects, and feed findings back into the development pipeline.",
-      "Review Playwright end-to-end test coverage and document implementation gaps across analytics, dashboard sync, and content workflows.",
-      "Prototype requirements into testable interface behavior with AI tooling, reducing validation cycle time.",
+      "Led delivery activities across three client software platforms, from requirements and functional specifications to development coordination, QA/UAT, production release, and handover.",
+      "Drove planning and delivery of a standalone events platform from June through its October 2026 production launch.",
+      "Investigated a production issue affecting 131 items, coordinated approved corrections, and contributed to access-control and prevention reviews.",
+      "Validated 23 completed client-requested items against requirements and actual system behavior.",
+    ],
+  },
+  {
+    role: "Business Systems Analyst Intern",
+    company: "Edufied Pte Ltd",
+    companyNote: "now BEfied",
+    meta: "Singapore · Remote",
+    period: "Jan 2026 – Apr 2026",
+    bullets: [
+      "Gathered requirements, documented business rules, and mapped workflows.",
+      "Contributed frontend development and UI/UX improvements to membership management and administration features.",
+      "Collaborated with development, product, and QA teams on testing and feature improvements.",
+      "Supported wireframes, documentation, onboarding materials, and digital business card features.",
     ],
   },
 ];
 
 export const education = {
-  degree: "BS Information Technology",
+  degree: "Bachelor of Science in Information Technology",
   school: "Saint Louis University",
+  location: "Baguio City, Philippines",
   year: "2026",
-  honors: "Graduated with Latin honors", // TODO: specify (cum laude / magna cum laude / summa cum laude)
+  honors: "Cum Laude",
+  note: "Capstone: Ticket Monitoring System for the Center for Culture and the Arts",
 };
 
 export const skillIcons = [
+  { label: "Jira", symbol: "◆" },
+  { label: "Confluence", symbol: "▤" },
+  { label: "Figma", symbol: "✎" },
   { label: "React", symbol: "⚛" },
-  { label: "JavaScript", symbol: "JS" },
-  { label: "TypeScript", symbol: "TS" },
-  { label: "Python", symbol: "Py" },
-  { label: "Power BI", symbol: "◫" },
-  { label: "AI Tools", symbol: "✧" },
+  { label: "Tailwind", symbol: "≋" },
+  { label: "SQL", symbol: "⌗" },
 ];
 
+// `learning: true` marks a group I’m still building up, not something I
+// use professionally yet. Items come from the resume skills section.
 export const skillGroups = [
   {
-    title: "Business Analysis",
+    title: "Business & Systems Analysis",
     symbol: "✦",
     items: [
-      "Requirements Gathering",
-      "Business Process & Gap Analysis",
-      "User Stories & Acceptance Criteria",
-      "Functional Specifications",
-      "Workflow Documentation",
-      "UAT Planning & Execution",
-      "Source-to-Documentation Traceability",
+      "Requirements elicitation",
+      "Process & gap analysis",
+      "User stories & acceptance criteria",
+      "Business rules",
+      "Workflow mapping",
+      "Traceability",
+      "Stakeholder management",
     ],
   },
   {
-    title: "Development & Data",
+    title: "Product & Project Delivery",
     symbol: "☾",
     items: [
-      "JavaScript / TypeScript",
-      "React · Next.js · Tailwind CSS",
-      "HTML / CSS · Responsive UI",
-      "Python",
-      "SQL · PostgreSQL · MySQL · MongoDB",
-      "Prisma · Power BI",
+      "Agile / Scrum",
+      "Backlog refinement & prioritization",
+      "Functional specifications",
+      "Release readiness & handover",
+      "Client communication",
     ],
   },
   {
-    title: "Tools & AI Workflows",
+    title: "Testing & Quality Assurance",
     symbol: "♡",
     items: [
-      "Jira · Confluence · Notion · Miro · ClickUp",
+      "UAT coordination",
+      "Functional, integration & regression testing",
+      "API validation",
+      "Defect management",
+      "Root-cause analysis",
+    ],
+  },
+  {
+    title: "Frontend & Development",
+    symbol: "⟡",
+    items: ["HTML · CSS · Tailwind CSS", "JavaScript · TypeScript", "React · Next.js", "Python · SQL · MySQL", "Responsive UI"],
+  },
+  {
+    title: "UI/UX & Design",
+    symbol: "✧",
+    items: ["Figma · Miro", "Wireframing", "UI/UX improvements", "Lucidchart · Canva"],
+  },
+  {
+    title: "Tools & Collaboration",
+    symbol: "⋆",
+    items: [
+      "Jira · Confluence · Notion · ClickUp",
       "Git · GitHub · Bitbucket",
-      "Figma · Canva · Lucidchart",
-      "Claude · ChatGPT · Cursor · Replit · Copilot",
-      "Azure · GCP · AWS · Docker Compose",
-      "Microsoft Office · Google Workspace · Airtable",
+      "HubSpot · Airtable",
+      "Microsoft Office · Google Workspace",
+      "Docker Compose · AWS · GCP · Azure (working familiarity)",
+    ],
+  },
+  {
+    title: "Currently Learning",
+    symbol: "☆",
+    learning: true,
+    items: [
+      "Technical business analysis",
+      "Data reporting & dashboards",
+      "Python for analysis",
+      "Frontend interactions & animation",
     ],
   },
 ];
@@ -202,7 +258,7 @@ export const workflow = [
   {
     step: "05",
     title: "Validate",
-    text: "Verify against requirements, not against vibes.",
+    text: "Verify against requirements and actual system behavior.",
     points: [
       "UAT scenarios mapped one-to-one to requirements",
       "Defects tracked, triaged, and fed back into the pipeline",
@@ -231,139 +287,170 @@ export const workflowPrinciples = [
 // Screenshots: drop PNGs into public/projects/ (16:9 crops work best) and set
 // each project's `shot` to "./projects/<file>.png" — cards render them in a
 // little browser-window frame automatically. `shot: null` hides the frame.
+// `demo` / `repo`: null hides the button.
 export const projects = [
+  {
+    symbol: "☾",
+    title: "Personal Portfolio",
+    shot: null,
+    status: "Live · always growing",
+    role: "Designer & developer",
+    description: "My own website, and a place to experiment with frontend design. You’re looking at it!",
+    detail:
+      "Storybook-style navigation, a channel menu, a digital garden, and a guestbook with a drawing board. Built with content kept separate from components so it’s easy to keep growing.",
+    tags: ["React", "Vite", "Tailwind CSS", "GitHub Actions", "Accessibility"],
+    demo: "https://lorelairaras.github.io/Portfolio/",
+    repo: "https://github.com/lorelairaras/Portfolio",
+  },
+  {
+    symbol: "⟡",
+    title: "LifeOS Dashboard",
+    shot: null,
+    status: "In progress",
+    role: "Designer & developer",
+    description: "An ongoing personal dashboard project focused on productivity and interface design.",
+    detail:
+      "Planned the way I’d spec a system — entities, flows, and states — then built as a frontend experiment in dashboard layout and component structure.",
+    tags: ["React", "Dashboard UI", "State management"],
+    demo: "https://lorelairaras.github.io/LifeOS-Dashboard/",
+    repo: null,
+  },
   {
     symbol: "✧",
     title: "Ticket Monitoring System",
     shot: null,
     status: "Academic · 2025",
+    role: "Project manager & business analyst",
     org: "Saint Louis University, Center for Culture and the Arts",
     description:
-      "Centralized platform for ticket allocation, sales tracking, and remittance logging — led end-to-end planning as Product Lead, from stakeholder interviews to engineering-ready documentation.",
+      "A capstone project for ticket allocation, sales tracking, and remittance logging. I handled the project management side, not the code.",
     detail:
-      "Owned scope, timeline, and stakeholder communication; produced requirements specs, workflow diagrams, and user guides supporting development, QA, and adoption.",
-    tags: ["Requirements", "Workflow Mapping", "Documentation", "React", "MySQL"],
-    link: null,
-  },
-  {
-    symbol: "☾",
-    title: "This Portfolio",
-    shot: null /* TODO: "./projects/portfolio.png" */,
-    status: "Live",
-    org: "lorelairaras.github.io/Portfolio",
-    description:
-      "Personal portfolio designed and developed end to end — component-driven React with a custom design system and a storybook-style page navigation.",
-    detail:
-      "React + Vite + Tailwind CSS, deployed to GitHub Pages through CI. Dark/light theming, reduced-motion support, content separated from components.",
-    tags: ["React", "Vite", "Tailwind CSS", "GitHub Actions"],
-    link: "https://github.com/lorelairaras/Portfolio",
-  },
-  {
-    symbol: "⟡",
-    title: "LifeOS Dashboard",
-    shot: null /* TODO: "./projects/lifeos.png" */,
-    status: "In development",
-    org: "lorelairaras.github.io/LifeOS-Dashboard",
-    description:
-      "A personal productivity dashboard — planned and structured the way I would spec a system: entities, flows, and states.",
-    detail:
-      "Front-end build exploring dashboard layout, state handling, and component architecture. Currently being rebuilt.",
-    tags: ["React", "Dashboard UI", "State Management"],
-    link: "https://lorelairaras.github.io/LifeOS-Dashboard/",
+      "Coordinated scope, timelines, and stakeholder communication; gathered requirements, mapped workflows, clarified business rules, and led the documentation the development team built from.",
+    tags: ["Project management", "Requirements", "Stakeholder coordination", "Workflow mapping", "Documentation"],
+    demo: null,
+    repo: null,
   },
   {
     symbol: "♡",
-    title: "Frontend Mentor Challenges",
+    title: "Frontend Experiments",
     shot: null,
     status: "Ongoing",
-    org: "Practice portfolio",
-    description:
-      "Responsive layouts, component structure, and clean UI implementation — regular practice across grids, forms, and interactive components.",
-    detail: "Each build focuses on a different area: layout systems, accessibility, component design.",
+    role: "Developer",
+    description: "Smaller responsive design and interaction projects — where I try layouts and ideas before they go anywhere else.",
+    detail: "Each one focuses on something different: layout systems, forms, accessibility, or a small interaction.",
     tags: ["HTML", "CSS", "JavaScript", "React"],
-    link: null,
+    demo: null,
+    repo: "https://github.com/lorelairaras",
   },
 ];
 
-// Coursera credential URLs are public verification pages
+// Coursera credential URLs are public verification pages. `url: null` means
+// the course is listed on the resume but no credential link has been added yet —
+// paste the link here when you have it.
 const cred = (id) => `https://www.coursera.org/account/accomplishments/records/${id}`;
 
+const certGroups = [
+  {
+    title: "Project Management",
+    items: [
+      { name: "Foundations of Project Management", issued: "Apr 2026", url: cred("31IK3O60HJG9") },
+      { name: "Foundations of Agile Project Management", issued: "May 2026", url: cred("NJRWU0H7XNUO") },
+      { name: "Implement the Scrum Framework", issued: "2026", url: null },
+      { name: "Organize Projects and Measure Productivity with Scrum", issued: "2026", url: null },
+    ],
+  },
+  {
+    title: "Data & Business Intelligence",
+    items: [
+      { name: "Foundations of Data Science", issued: "Jun 2026", url: cred("0VUB0M75YQ5C") },
+      { name: "Foundations of Business Intelligence", issued: "May 2026", url: cred("G1H24WA6BKQG") },
+      { name: "Introducing Data Analytics and Analytical Thinking", issued: "May 2026", url: cred("7ZJCIXGF8P7G") },
+      { name: "Make Data-Driven Decisions", issued: "2026", url: null },
+      { name: "Ask Effective Questions", issued: "2026", url: null },
+      {
+        name: "Foundations: Data, Data, Everywhere",
+        issued: "Apr 2026",
+        url: "https://www.coursera.org/account/accomplishments/verify/XH6BV2B5T9PK",
+      },
+    ],
+  },
+  {
+    title: "AI & Prompting",
+    items: [
+      { name: "Introduction to AI", issued: "May 2026", url: cred("ZIXI0EE6WUDH") },
+      { name: "Discover the Art of Prompting", issued: "May 2026", url: cred("75NVRGMMDCX3") },
+      { name: "Design Prompts for Everyday Work Tasks", issued: "2026", url: null },
+      { name: "Maximize Productivity With AI Tools", issued: "May 2026", url: cred("YVGQEPO8SROB") },
+      { name: "Use AI Responsibly", issued: "May 2026", url: cred("FE1YJNPP9JXO") },
+      { name: "Start Writing Prompts like a Pro", issued: "May 2026", url: cred("14EDVGVGUUHI") },
+      { name: "Stay Ahead of the AI Curve", issued: "May 2026", url: cred("ENI1N5CECHPQ") },
+      { name: "Uncover Your Transferable Skills with AI", issued: "May 2026", url: cred("XYM422XZEU4C") },
+    ],
+  },
+  {
+    title: "IT & Cybersecurity",
+    items: [
+      { name: "Foundations of Cybersecurity", issued: "Apr 2026", url: cred("WKWDP2NTRDMA") },
+      { name: "Technical Support Fundamentals", issued: "Jun 2026", url: cred("FL8YRGV4N109") },
+      { name: "Network Architecture", issued: "May 2026", url: cred("HHH5L7PFBG2W") },
+      { name: "Network Operations", issued: "2026", url: null },
+      { name: "Secure Against Network Intrusions", issued: "2026", url: null },
+    ],
+  },
+  {
+    title: "Professional & Stakeholder Skills",
+    items: [
+      { name: "Working Effectively with Stakeholders", issued: "May 2026", url: cred("7D7SMLLWXX4W") },
+      { name: "Always Remember the Stakeholder", issued: "2026", url: null },
+      { name: "Organizing Communication and Documentation", issued: "2026", url: null },
+      { name: "Create a High-Performing Team", issued: "May 2026", url: cred("7BG7W8UVS46R") },
+      { name: "Capture and Captivate Your Audience", issued: "May 2026", url: cred("MIC011YP7BBD") },
+    ],
+  },
+  {
+    title: "Programming",
+    items: [
+      { name: "Crash Course on Python", issued: "Jun 2026", url: cred("ANSQ9ML6BCVZ") },
+      { name: "Hello, Python!", issued: "May 2026", url: cred("GR7AAFC389KN") },
+      { name: "Functions and Conditional Statements", issued: "2026", url: null },
+      { name: "Loops and Strings", issued: "2026", url: null },
+    ],
+  },
+  {
+    title: "UX & Digital Marketing",
+    items: [
+      { name: "Foundations of User Experience (UX) Design", issued: "May 2026", url: cred("JU3VRVD0Y12A") },
+      { name: "Foundations of Digital Marketing and E-commerce", issued: "Jun 2026", url: cred("SJVTE478HN8V") },
+      { name: "Listening and Engagement on Social Media", issued: "2026", url: null },
+      { name: "Transform Engagement into Customers", issued: "Jun 2026", url: cred("WVFNU701J6WM") },
+    ],
+  },
+];
+
+const certTotal = certGroups.reduce((sum, g) => sum + g.items.length, 0);
+
 export const certifications = {
-  summary: "24 certificates · Google / Coursera · 2026 — each links to its verified credential",
-  groups: [
-    {
-      title: "AI & Prompt Engineering",
-      count: 7,
-      items: [
-        { name: "Introduction to AI", issued: "May 2026", url: cred("ZIXI0EE6WUDH") },
-        { name: "Discover the Art of Prompting", issued: "May 2026", url: cred("75NVRGMMDCX3") },
-        { name: "Start Writing Prompts like a Pro", issued: "May 2026", url: cred("14EDVGVGUUHI") },
-        { name: "Maximize Productivity With AI Tools", issued: "May 2026", url: cred("YVGQEPO8SROB") },
-        { name: "Use AI Responsibly", issued: "May 2026", url: cred("FE1YJNPP9JXO") },
-        { name: "Stay Ahead of the AI Curve", issued: "May 2026", url: cred("ENI1N5CECHPQ") },
-        { name: "Uncover Your Transferable Skills with AI", issued: "May 2026", url: cred("XYM422XZEU4C") },
-      ],
-    },
-    {
-      title: "Data & Business Intelligence",
-      count: 4,
-      items: [
-        { name: "Foundations of Data Science", issued: "Jun 2026", url: cred("0VUB0M75YQ5C") },
-        { name: "Foundations: Data, Data, Everywhere", issued: "Apr 2026", url: "https://www.coursera.org/account/accomplishments/verify/XH6BV2B5T9PK" },
-        { name: "Introducing Data Analytics and Analytical Thinking", issued: "May 2026", url: cred("7ZJCIXGF8P7G") },
-        { name: "Foundations of Business Intelligence", issued: "May 2026", url: cred("G1H24WA6BKQG") },
-      ],
-    },
-    {
-      title: "Project Management & Agile",
-      count: 4,
-      items: [
-        { name: "Foundations of Project Management", issued: "Apr 2026", url: cred("31IK3O60HJG9") },
-        { name: "Foundations of Agile Project Management", issued: "May 2026", url: cred("NJRWU0H7XNUO") },
-        { name: "Create a High-Performing Team", issued: "May 2026", url: cred("7BG7W8UVS46R") },
-        { name: "Working Effectively with Stakeholders", issued: "May 2026", url: cred("7D7SMLLWXX4W") },
-      ],
-    },
-    {
-      title: "Tech Foundations",
-      count: 5,
-      items: [
-        { name: "Crash Course on Python", issued: "Jun 2026", url: cred("ANSQ9ML6BCVZ") },
-        { name: "Hello, Python!", issued: "May 2026", url: cred("GR7AAFC389KN") },
-        { name: "Technical Support Fundamentals", issued: "Jun 2026", url: cred("FL8YRGV4N109") },
-        { name: "Network Architecture", issued: "May 2026", url: cred("HHH5L7PFBG2W") },
-        { name: "Foundations of Cybersecurity", issued: "Apr 2026", url: cred("WKWDP2NTRDMA") },
-      ],
-    },
-    {
-      title: "Design, Marketing & Communication",
-      count: 4,
-      items: [
-        { name: "Foundations of User Experience (UX) Design", issued: "May 2026", url: cred("JU3VRVD0Y12A") },
-        { name: "Capture and Captivate Your Audience", issued: "May 2026", url: cred("MIC011YP7BBD") },
-        { name: "Foundations of Digital Marketing and E-commerce", issued: "Jun 2026", url: cred("SJVTE478HN8V") },
-        { name: "Transform Engagement into Customers", issued: "Jun 2026", url: cred("WVFNU701J6WM") },
-      ],
-    },
-  ],
+  total: certTotal,
+  summary: `${certTotal} courses · Google / Coursera · 2026 — linked titles open their verified credential`,
+  groups: certGroups,
 };
 
 export const services = [
   {
-    title: "Research & Analysis",
-    text: "Research support, information gathering, summaries, and practical insights for projects and workflows.",
+    title: "Requirements & Analysis",
+    text: "Gathering requirements, writing specifications, mapping workflows, and clarifying business rules.",
   },
   {
-    title: "Documentation & Systems",
-    text: "Process documentation, workflow mapping, system notes, and business/system support tasks.",
+    title: "Delivery Coordination",
+    text: "Backlogs, timelines, stakeholder reviews, release readiness, and handover.",
   },
   {
-    title: "Creative & Design Support",
-    text: "Design tasks, layouts, Canva and Figma work, and visually organized presentation materials.",
+    title: "Testing & QA Support",
+    text: "UAT planning, test scenarios mapped to requirements, defect tracking, and validation.",
   },
   {
-    title: "Frontend & Admin Support",
-    text: "Front-end builds, virtual assistance, data annotation, and organized support work.",
+    title: "Frontend & Design Support",
+    text: "Responsive frontend builds, wireframes, and UI/UX improvements.",
   },
 ];
 
@@ -383,7 +470,6 @@ export const dividers = {
 // email client with the message pre-filled, so it works either way.
 export const contactForm = {
   formspreeId: "", // TODO: paste your Formspree form ID
-  successMessage: "Message sent — thank you! I’ll get back to you soon. ✦",
+  successMessage: "Message sent — thank you! I’ll get back to you soon. ♡",
   errorMessage: "Something went wrong — email me directly instead?",
 };
-
