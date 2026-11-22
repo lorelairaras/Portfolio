@@ -2,7 +2,7 @@
 // All professional site content lives here, separated from
 // presentation — edit this file to update the site without
 // touching components. Personal / scrapbook content lives in
-// garden.js, guestbook.js and changelog.js next to this file.
+// garden.js, guestbook.js and stickers.js next to this file.
 //
 // Source of truth: public/LorelaiRaras-Resume.pdf. When the PDF
 // changes, update this file so the site and the PDF never disagree.

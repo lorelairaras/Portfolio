@@ -21,7 +21,6 @@ src/
   data/
     content.js     ← profile, experience, skills, projects, certifications (mirrors the resume PDF)
     garden.js      ← Digital Garden notes (edit freely)
-    changelog.js   ← site changelog shown on the garden page
     guestbook.js   ← featured guestbook wall (entries you choose to pin)
     stickers.js    ← collectible stickers hidden around the site
   components/      ← sections, ChannelHub, SubpageShell (shared frame for standalone pages), effects
@@ -37,7 +36,7 @@ scripts/optimize-images.mjs   ← makes web-sized profile photos from public/Pro
 - Storybook navigation on desktop: mouse wheel and arrow keys flip pages; phones scroll normally
 - Channel menu: rounded tiles, a live clock bar, and a guestbook mail button
 - Resume viewer: inline PDF on desktop, text version + open/download on phones, print-friendly
-- Digital Garden: scrapbook notes, "last watered" date, and the site changelog
+- Digital Garden: scrapbook notes and a "last watered" date
 - Guestbook: write a message (with optional kaomoji) or draw (mouse/touch/stylus, palette, brush size, eraser, undo/redo, clear), preview, and keep it — see "How the guestbook works"
 - Sticker playground: find sparkles hidden around the site, then decorate a corkboard (drag or arrow keys)
 - Optional interface sounds — **off by default**, toggle with the ♪ button
@@ -53,7 +52,6 @@ scripts/optimize-images.mjs   ← makes web-sized profile photos from public/Pro
 |---|---|
 | Job, skills, projects, certifications | `src/data/content.js` (keep in step with `public/LorelaiRaras-Resume.pdf`) |
 | Digital Garden | `src/data/garden.js` — set `lastUpdated`; an item with `value: null` shows "✎ fill me in" during `npm run dev` and is hidden on the live site |
-| Changelog | `src/data/changelog.js` — newest first |
 | Featured guestbook entries | `src/data/guestbook.js` — drawings go in `public/guestbook/` |
 | Resume PDF | replace `public/LorelaiRaras-Resume.pdf` (same filename) |
 | Profile photo | replace `assets-src/Profile.jpg`, then run `npm run images` |

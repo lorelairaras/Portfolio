@@ -1,6 +1,5 @@
 import { useEffect } from "react";
 import { garden } from "../../data/garden";
-import { changelog } from "../../data/changelog";
 import SubpageShell from "../../components/SubpageShell";
 import HiddenSticker from "../../components/HiddenSticker";
 
@@ -72,26 +71,6 @@ export default function GardenPage() {
         </section>
       </div>
 
-      <section aria-labelledby="changelog-title" className="mt-12">
-        <h2 id="changelog-title" className="win-title">Site Changelog</h2>
-        <ol className="space-y-4">
-          {changelog.map((entry) => (
-            <li key={entry.version} className="glass hover-card rounded-[1.25rem] p-5">
-              <p className="font-pixel text-xs text-pink-700 dark:text-pink-300 mb-2">
-                v{entry.version} · <time dateTime={entry.date}>{fmt(entry.date)}</time>
-              </p>
-              <ul className="text-sm text-gray-700 dark:text-gray-300 space-y-1">
-                {entry.notes.map((n) => (
-                  <li key={n} className="flex gap-2">
-                    <span className="text-pink-600 shrink-0" aria-hidden="true">✧</span>
-                    {n}
-                  </li>
-                ))}
-              </ul>
-            </li>
-          ))}
-        </ol>
-      </section>
     </SubpageShell>
   );
 }
