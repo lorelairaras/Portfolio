@@ -1,10 +1,4 @@
-import React from "react";
-import ReactDOM from "react-dom/client";
+import mount from "../pages/mount";
 import ResumePage from "./ResumePage";
-import "../index.css";
 
-ReactDOM.createRoot(document.getElementById("root")).render(
-  <React.StrictMode>
-    <ResumePage />
-  </React.StrictMode>
-);
+mount(ResumePage);
