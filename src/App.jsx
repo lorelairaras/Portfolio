@@ -9,6 +9,7 @@ import BackgroundFX from "./components/BackgroundFX";
 import FloatingDock from "./components/FloatingDock";
 import Header from "./components/Header";
 import Hero from "./components/Hero";
+import ChannelHub from "./components/ChannelHub";
 import Quote from "./components/Quote";
 import About from "./components/About";
 import Experience from "./components/Experience";
@@ -24,6 +25,7 @@ import Footer from "./components/Footer";
 // each inner array renders as one storybook page (desktop)
 const PAGES = [
   { id: "page-hero", parts: [Hero, Quote] },
+  { id: "page-menu", parts: [ChannelHub] },
   { id: "page-about", parts: [About] },
   { id: "page-experience", parts: [Experience] },
   { id: "page-skills", parts: [Skills] },
@@ -34,16 +36,17 @@ const PAGES = [
   { id: "page-contact", parts: [Contact, Footer] },
 ];
 
-const tickerItems = [...hero.chips, "react", "vite", "tailwind", "jira", "figma", "power bi", "sql"];
+const tickerItems = [...hero.chips, "jira", "confluence", "figma", "react", "tailwind", "sql"];
+
+const isDesktop = () => window.matchMedia("(min-width: 1024px)").matches;
+const prefersReduced = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 export default function App() {
   const { theme, toggle } = useTheme();
   const [activeSection, setActiveSection] = useState(null);
   const [page, setPage] = useState(1);
+  const [progress, setProgress] = useState(0);
   const bookRef = useRef(null);
-
-  const isDesktop = () => window.matchMedia("(min-width: 1024px)").matches;
-  const prefersReduced = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   const flip = (dir) => {
     const book = bookRef.current;
@@ -81,6 +84,8 @@ export default function App() {
 
     const onKey = (e) => {
       if (!isDesktop()) return;
+      // never steal arrow keys from form fields, sliders, or the drawing board
+      if (e.target.closest?.("input, textarea, select, [contenteditable], [role='slider']")) return;
       if (e.key === "ArrowRight") flip(1);
       if (e.key === "ArrowLeft") flip(-1);
     };
@@ -89,14 +94,25 @@ export default function App() {
       if (!isDesktop()) return;
       const next = Math.round(book.scrollLeft / book.clientWidth) + 1;
       setPage((prev) => (prev === next ? prev : next));
+      const max = book.scrollWidth - book.clientWidth;
+      setProgress(max > 0 ? book.scrollLeft / max : 0);
+    };
+
+    // phones and tablets scroll vertically instead
+    const onWindowScroll = () => {
+      if (isDesktop()) return;
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      setProgress(max > 0 ? Math.min(1, window.scrollY / max) : 0);
     };
 
     book.addEventListener("wheel", onWheel, { passive: false });
     book.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("scroll", onWindowScroll, { passive: true });
     window.addEventListener("keydown", onKey);
     return () => {
       book.removeEventListener("wheel", onWheel);
       book.removeEventListener("scroll", onScroll);
+      window.removeEventListener("scroll", onWindowScroll);
       window.removeEventListener("keydown", onKey);
     };
   }, []);
@@ -105,7 +121,7 @@ export default function App() {
   useEffect(() => {
     if (prefersReduced()) return;
     animate("#hero .badge-glow, #hero h1, #hero .hero-cta", {
-      opacity: [0, 1],
+      opacity: [0.35, 1],
       translateY: [16, 0],
       delay: stagger(70),
       duration: 550,
@@ -117,10 +133,11 @@ export default function App() {
     if (prefersReduced() || !isDesktop()) return;
     const pageEl = bookRef.current?.children[page - 1];
     if (!pageEl) return;
-    animate(pageEl.querySelectorAll(".hover-card, .win-title"), {
-      opacity: [0, 1],
+    // starts partly visible so content is never stuck hidden if frames are throttled
+    animate(pageEl.querySelectorAll(".hover-card, .win-title, .hub-tile"), {
+      opacity: [0.35, 1],
       translateX: [36, 0],
-      delay: stagger(45),
+      delay: stagger(40),
       duration: 420,
       ease: "outQuad",
     });
@@ -146,6 +163,8 @@ export default function App() {
 
   return (
     <div className="text-gray-900 dark:text-gray-100 transition-colors duration-500 overflow-x-hidden">
+      <a href="#main" className="skip-link">Skip to content</a>
+      <div className="read-progress" aria-hidden="true" style={{ transform: `scaleX(${progress})` }} />
       <BootSplash />
       <CursorFX />
       <BackgroundFX />
@@ -168,7 +187,7 @@ export default function App() {
         </div>
       </div>
 
-      <main className="book" ref={bookRef}>
+      <main id="main" className="book" ref={bookRef} tabIndex={-1}>
         {PAGES.map(({ id, parts }) => (
           <div key={id} className="book-page">
             <div className="container mx-auto max-w-6xl px-4 sm:px-6 pt-4 lg:pt-0">
@@ -180,13 +199,19 @@ export default function App() {
         ))}
       </main>
 
-      <div className="book-controls">
-        <button onClick={() => flip(-1)} aria-label="Previous page">❮</button>
+      <nav className="book-controls" aria-label="Storybook pages">
+        <button type="button" onClick={() => flip(-1)} aria-label="Previous page" disabled={page <= 1}>
+          ❮
+        </button>
         <span aria-live="polite">
-          {String(page).padStart(2, "0")} / {String(PAGES.length).padStart(2, "0")}
+          <span className="sr-only">Page </span>
+          {String(page).padStart(2, "0")} <span aria-hidden="true">/</span>
+          <span className="sr-only"> of </span> {String(PAGES.length).padStart(2, "0")}
         </span>
-        <button onClick={() => flip(1)} aria-label="Next page">❯</button>
-      </div>
+        <button type="button" onClick={() => flip(1)} aria-label="Next page" disabled={page >= PAGES.length}>
+          ❯
+        </button>
+      </nav>
     </div>
   );
 }

@@ -11,6 +11,9 @@ export default defineConfig({
       input: {
         main: "index.html",
         resume: "resume.html",
+        garden: "garden.html",
+        guestbook: "guestbook.html",
+        playground: "playground.html",
       },
     },
   },
