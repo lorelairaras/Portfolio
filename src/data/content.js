@@ -85,8 +85,9 @@ export const about = {
     "I enjoy problem-solving, working with people, and figuring out how to make things easier to understand and use. Outside work, I like building websites, experimenting with different designs, and learning new things whenever something catches my interest.",
   ],
   offTheClock: [
-    { label: "Lifestyle & creative", value: "Music, concerts, photography, cooking, thrifting, reading, films, and documentaries" },
-    { label: "Outdoors", value: "Travel, hiking, swimming, and cycling" },
+    { label: "Lifestyle & creative", value: "Cooking, thrifting, photography, reading, films and series, music, concerts, and documentaries" },
+    { label: "Outdoor & culture", value: "Hiking, nature walks, swimming, cycling, sightseeing, cultural events, and travelling" },
+    { label: "Technology", value: "Exploring AI tools, digital products, and productivity apps" },
     { label: "Currently learning", value: "Technical business analysis, data reporting, and frontend interactions" },
   ],
 };
@@ -100,23 +101,26 @@ export const experience = [
     meta: "Singapore · Remote",
     period: "May 2026 – Present",
     bullets: [
-      "Led delivery activities across three client software platforms, from requirements and functional specifications to development coordination, QA/UAT, production release, and handover.",
-      "Drove planning and delivery of a standalone events platform from June through its October 2026 production launch.",
-      "Investigated a production issue affecting 131 items, coordinated approved corrections, and contributed to access-control and prevention reviews.",
-      "Validated 23 completed client-requested items against requirements and actual system behavior.",
+      "Led software delivery for client projects from requirements and solution planning through development, testing, launch, and handover.",
+      "Managed a standalone events platform through launch, maintaining the Jira backlog and coordinating feature priorities, stakeholder reviews, and release readiness.",
+      "Worked with clients and internal teams to map workflows, clarify business rules, and document what each change needed to achieve and how it would be tested.",
+      "Planned user acceptance testing (UAT), prepared scenarios from agreed requirements, and guided stakeholders through testing.",
+      "Investigated live issues, coordinated fixes with developers and QA, and verified changes against client requirements.",
+      "Supported client onboarding and handover with product demos, walkthroughs, and user guides, and tracked feedback and improvement requests after launch.",
     ],
   },
   {
     role: "Business Systems Analyst Intern",
-    company: "Edufied Pte Ltd",
-    companyNote: "now BEfied",
+    company: "BEfied",
+    companyNote: "formerly Edufied Pte Ltd",
     meta: "Singapore · Remote",
     period: "Jan 2026 – Apr 2026",
     bullets: [
-      "Gathered requirements, documented business rules, and mapped workflows.",
-      "Contributed frontend development and UI/UX improvements to membership management and administration features.",
-      "Collaborated with development, product, and QA teams on testing and feature improvements.",
-      "Supported wireframes, documentation, onboarding materials, and digital business card features.",
+      "Supported the Membership Management System from planning through development: gathered requirements through stakeholder interviews, mapped workflows, user roles, and data flows, and documented specifications in Confluence.",
+      "Turned requirements into Figma wireframes, then built and refined screens for membership applications, approvals, payments, and account access.",
+      "Worked with designers and developers to improve consistency across screens and email templates.",
+      "Documented event and form workflows, prepared user walkthroughs, and helped improve the interface and onboarding for a digital business card product.",
+      "Supported sprint planning, tracked work in Jira, reviewed features against requirements, and helped coordinate UAT.",
     ],
   },
 ];
@@ -127,7 +131,7 @@ export const education = {
   location: "Baguio City, Philippines",
   year: "2026",
   honors: "Cum Laude",
-  note: "Capstone: Ticket Monitoring System for the Center for Culture and the Arts",
+  note: "Capstone: Ticket Monitoring System for the Center for Culture and the Arts (grade: 93%)",
 };
 
 export const skillIcons = [
