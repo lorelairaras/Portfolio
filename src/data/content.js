@@ -37,9 +37,9 @@ export const profile = {
 export const nav = [
   { id: "about", label: "About" },
   { id: "experience", label: "Experience" },
+  { id: "projects", label: "Projects" },
   { id: "skills", label: "Skills" },
   { id: "workflow", label: "Workflow" },
-  { id: "projects", label: "Projects" },
   { id: "certifications", label: "Certifications" },
   { id: "services", label: "Services" },
   { id: "contact", label: "Contact" },
@@ -53,7 +53,7 @@ export const pages = [
 ];
 
 export const hero = {
-  badges: ["Business Systems Analyst", "Software Delivery", "Frontend Development"],
+  badges: ["Business Systems Analyst", "Software Delivery", "Technical Delivery"],
   greeting: "Hi, I’m",
   name: "Lorelai Raras",
   tagline: [
@@ -63,7 +63,7 @@ export const hero = {
     { text: "a working product", highlight: true },
     { text: " — requirements, delivery coordination, testing, and a bit of frontend along the way." },
   ],
-  chips: ["requirements & specs", "delivery coordination", "QA / UAT", "frontend development"],
+  chips: ["requirements & specs", "delivery coordination", "QA / UAT", "UI & frontend support"],
   openTo: "Hybrid, remote, and on-site opportunities",
   interestedIn: "Business systems, product delivery, QA, frontend, and data reporting",
   facts: [
@@ -292,12 +292,24 @@ export const workflowPrinciples = [
 // each project's `shot` to "./projects/<file>.png" — cards render them in a
 // little browser-window frame automatically. `shot: null` hides the frame.
 // `demo` / `repo`: null hides the button.
+// `evidence` says how real each project is, so nothing reads as more finished
+// than it is. Use one of these keys; the Projects section shows the label
+// on each card plus a legend underneath.
+export const evidenceLabels = {
+  working: { label: "Working", text: "live and usable" },
+  prototype: { label: "Prototype", text: "partly built, still changing" },
+  mockup: { label: "Mockup", text: "design only, not built" },
+  simulated: { label: "Simulated", text: "fictional scenario or sample data" },
+  academic: { label: "Academic", text: "university team project" },
+};
+
 export const projects = [
   {
     symbol: "☾",
     title: "Personal Portfolio",
     shot: null,
     status: "Live · always growing",
+    evidence: "working",
     role: "Designer & developer",
     description: "My own website, and a place to experiment with frontend design. You’re looking at it!",
     detail:
@@ -311,6 +323,7 @@ export const projects = [
     title: "LifeOS Dashboard",
     shot: null,
     status: "In progress",
+    evidence: "prototype",
     role: "Designer & developer",
     description: "An ongoing personal dashboard project focused on productivity and interface design.",
     detail:
@@ -324,6 +337,7 @@ export const projects = [
     title: "Ticket Monitoring System",
     shot: null,
     status: "Academic · 2025",
+    evidence: "academic",
     role: "Project manager & business analyst",
     org: "Saint Louis University, Center for Culture and the Arts",
     description:
@@ -339,6 +353,7 @@ export const projects = [
     title: "Frontend Experiments",
     shot: null,
     status: "Ongoing",
+    evidence: "prototype",
     role: "Developer",
     description: "Smaller responsive design and interaction projects — where I try layouts and ideas before they go anywhere else.",
     detail: "Each one focuses on something different: layout systems, forms, accessibility, or a small interaction.",

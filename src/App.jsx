@@ -1,9 +1,7 @@
 import { useEffect, useRef, useState } from "react";
-import { animate, stagger } from "animejs";
 import useTheme from "./hooks/useTheme";
 import { nav, hero } from "./data/content";
 
-import BootSplash from "./components/BootSplash";
 import CursorFX from "./components/CursorFX";
 import BackgroundFX from "./components/BackgroundFX";
 import FloatingDock from "./components/FloatingDock";
@@ -28,9 +26,9 @@ const PAGES = [
   { id: "page-menu", parts: [ChannelHub] },
   { id: "page-about", parts: [About] },
   { id: "page-experience", parts: [Experience] },
+  { id: "page-projects", parts: [Projects] },
   { id: "page-skills", parts: [Skills] },
   { id: "page-workflow", parts: [Workflow] },
-  { id: "page-projects", parts: [Projects] },
   { id: "page-certs", parts: [Certifications] },
   { id: "page-services", parts: [Services, ResumeCta] },
   { id: "page-contact", parts: [Contact, Footer] },
@@ -40,6 +38,10 @@ const tickerItems = [...hero.chips, "jira", "confluence", "figma", "react", "tai
 
 const isDesktop = () => window.matchMedia("(min-width: 1024px)").matches;
 const prefersReduced = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+// the animation library is decorative, so it loads only when motion is allowed
+let animeLib;
+const loadAnime = () => (animeLib ??= import("./lib/anime"));
 
 export default function App() {
   const { theme, toggle } = useTheme();
@@ -120,13 +122,20 @@ export default function App() {
   // entrance animation + a small flourish each time a page settles
   useEffect(() => {
     if (prefersReduced()) return;
-    animate("#hero .badge-glow, #hero h1, #hero .hero-cta", {
-      opacity: [0.35, 1],
-      translateY: [16, 0],
-      delay: stagger(70),
-      duration: 550,
-      ease: "outQuad",
-    });
+    const mountedAt = performance.now();
+    loadAnime()
+      .then(({ animate, stagger }) => {
+        // if the chunk arrived late the hero is already on screen; animating it now would flash
+        if (performance.now() - mountedAt > 150) return;
+        animate("#hero .badge-glow, #hero h1, #hero .hero-cta", {
+          opacity: [0.35, 1],
+          translateY: [16, 0],
+          delay: stagger(70),
+          duration: 550,
+          ease: "outQuad",
+        });
+      })
+      .catch(() => {}); // decorative only — a failed chunk load must not surface as an error
   }, []);
 
   useEffect(() => {
@@ -134,13 +143,22 @@ export default function App() {
     const pageEl = bookRef.current?.children[page - 1];
     if (!pageEl) return;
     // starts partly visible so content is never stuck hidden if frames are throttled
-    animate(pageEl.querySelectorAll(".hover-card, .win-title, .hub-tile"), {
-      opacity: [0.35, 1],
-      translateX: [36, 0],
-      delay: stagger(40),
-      duration: 420,
-      ease: "outQuad",
-    });
+    let live = true;
+    loadAnime()
+      .then(({ animate, stagger }) => {
+        if (!live) return; // the reader already flipped past this page
+        animate(pageEl.querySelectorAll(".hover-card, .win-title, .hub-tile"), {
+          opacity: [0.35, 1],
+          translateX: [36, 0],
+          delay: stagger(40),
+          duration: 420,
+          ease: "outQuad",
+        });
+      })
+      .catch(() => {});
+    return () => {
+      live = false;
+    };
   }, [page]);
 
   // nav highlight follows whichever section is in view
@@ -165,7 +183,6 @@ export default function App() {
     <div className="text-gray-900 dark:text-gray-100 transition-colors duration-500 overflow-x-hidden">
       <a href="#main" className="skip-link">Skip to content</a>
       <div className="read-progress" aria-hidden="true" style={{ transform: `scaleX(${progress})` }} />
-      <BootSplash />
       <CursorFX />
       <BackgroundFX />
       <FloatingDock />

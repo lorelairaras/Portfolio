@@ -3,6 +3,7 @@ import { hero, links, dividers, profile } from "../data/content";
 import SectionDivider from "./SectionDivider";
 import HiddenSticker from "./HiddenSticker";
 import useReveal from "../hooks/useReveal";
+import goToSection from "../lib/goToSection";
 
 export default function Hero() {
   const ref = useReveal();
@@ -31,7 +32,8 @@ export default function Hero() {
 
       <div className="grid lg:grid-cols-[1.25fr_0.75fr] gap-10 items-center">
         <div className="space-y-6 min-w-0">
-          <div className="flex flex-wrap gap-2">
+          {/* badges repeat the header's role line, so phones skip them to keep the buttons in view */}
+          <div className="hidden sm:flex flex-wrap gap-2">
             {hero.badges.map((badge) => (
               <span
                 key={badge}
@@ -45,12 +47,12 @@ export default function Hero() {
           <div>
             <p className="text-pink-700 dark:text-pink-300 uppercase tracking-[0.4em] text-xs mb-3">{hero.greeting}</p>
             <div className="flex items-start gap-1">
-              <h1 id="hero-name" className="font-gothic text-5xl md:text-7xl leading-none text-gradient break-words">
+              <h1 id="hero-name" className="font-gothic text-4xl sm:text-5xl md:text-7xl leading-none text-gradient break-words">
                 {hero.name}
               </h1>
               <HiddenSticker id="star" />
             </div>
-            <p className="mt-4 text-lg md:text-2xl text-gray-700 dark:text-gray-300 max-w-2xl leading-relaxed">
+            <p className="mt-4 text-base sm:text-lg md:text-2xl text-gray-700 dark:text-gray-300 max-w-2xl leading-relaxed">
               {hero.tagline.map((part, i) =>
                 part.highlight ? (
                   <span key={i} className="text-pink-700 dark:text-pink-300 font-semibold">
@@ -60,6 +62,42 @@ export default function Hero() {
                   <span key={i}>{part.text}</span>
                 )
               )}
+            </p>
+          </div>
+
+          {/* resume, projects and contact — what most visitors came for — kept near the top */}
+          <div>
+            <div className="hero-cta flex flex-wrap gap-3 sm:gap-4">
+              <a href={links.resume} className="cta-primary">
+                ✦ View Resume
+              </a>
+              <a
+                href="#projects"
+                className="cta-secondary"
+                onClick={(e) => {
+                  if (goToSection("projects")) e.preventDefault();
+                }}
+              >
+                ☾ See my projects
+              </a>
+              <a
+                href={`mailto:${links.email}?subject=Hello%20from%20your%20portfolio`}
+                className="cta-secondary"
+              >
+                ♡ Email me
+              </a>
+              <button type="button" onClick={copyEmail} className="cta-secondary">
+                ⎘ Copy email
+              </button>
+            </div>
+            <p
+              role="status"
+              className={`min-h-[1.5rem] mt-2 text-sm ${
+                copyState === "fail" ? "text-red-700 dark:text-red-400" : "text-green-700 dark:text-green-400"
+              }`}
+            >
+              {copyState === "ok" && "Email copied to clipboard!"}
+              {copyState === "fail" && `Couldn’t copy — it’s ${links.email}`}
             </p>
           </div>
 
@@ -84,31 +122,6 @@ export default function Hero() {
               <p>{hero.interestedIn}</p>
             </div>
           </div>
-
-          <div className="hero-cta flex flex-wrap gap-3 sm:gap-4">
-            <a
-              href={`mailto:${links.email}?subject=Hello%20from%20your%20portfolio`}
-              className="cta-primary animate-pulseGlow"
-            >
-              ♡ Let’s Work Together
-            </a>
-            <a href={links.resume} className="cta-secondary">
-              ✦ View Resume
-            </a>
-            <button type="button" onClick={copyEmail} className="cta-secondary">
-              ⎘ Copy Email
-            </button>
-          </div>
-
-          <p
-            role="status"
-            className={`min-h-[1.5rem] text-sm ${
-              copyState === "fail" ? "text-red-700 dark:text-red-400" : "text-green-700 dark:text-green-400"
-            }`}
-          >
-            {copyState === "ok" && "Email copied to clipboard!"}
-            {copyState === "fail" && `Couldn’t copy — it’s ${links.email}`}
-          </p>
         </div>
 
         <div className="relative">

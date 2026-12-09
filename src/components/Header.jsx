@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { nav, pages, profile, links } from "../data/content";
 import SoundToggle from "./SoundToggle";
 import { play } from "../lib/sound";
+import goToSection from "../lib/goToSection";
 
 export default function Header({ theme, onToggleTheme, activeSection }) {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -18,16 +19,7 @@ export default function Header({ theme, onToggleTheme, activeSection }) {
     e.preventDefault();
     setMenuOpen(false);
     play("select");
-    const el = document.getElementById(id);
-    if (!el) return;
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    el.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start", inline: "start" });
-    // move focus for keyboard / screen-reader users without a second scroll jump
-    const heading = el.querySelector("h2, h1");
-    if (heading) {
-      heading.setAttribute("tabindex", "-1");
-      heading.focus({ preventScroll: true });
-    }
+    goToSection(id);
   };
 
   const sectionLinks = (extraClass = "") =>

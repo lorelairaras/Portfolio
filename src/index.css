@@ -456,11 +456,12 @@ html.dark .book-controls {
   transform: scale(1.25);
 }
 
-/* visible keyboard focus */
+/* visible keyboard focus — solid #f0287f keeps 3:1+ contrast on both the
+   light page (≈3.6:1) and dark page (≈5:1) (WCAG 2.2 SC 1.4.11 / 2.4.7) */
 a:focus-visible,
 button:focus-visible,
 summary:focus-visible {
-  outline: 2px solid rgba(255, 0, 127, 0.65);
+  outline: 3px solid #f0287f;
   outline-offset: 3px;
   border-radius: 6px;
 }

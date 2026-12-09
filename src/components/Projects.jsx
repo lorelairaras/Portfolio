@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { projects, dividers, links } from "../data/content";
+import { projects, dividers, links, evidenceLabels } from "../data/content";
 import SectionDivider from "./SectionDivider";
 import useReveal from "../hooks/useReveal";
 import { play } from "../lib/sound";
@@ -7,6 +7,7 @@ import { play } from "../lib/sound";
 function ProjectCard({ project, index }) {
   const [open, setOpen] = useState(false);
   const detailId = `project-detail-${index}`;
+  const evidence = evidenceLabels[project.evidence];
   return (
     <article className="project-card hover-card glass rounded-[2rem] p-6 shadow-softpink flex flex-col">
       <div className="flex items-start justify-between gap-3 mb-1 flex-wrap">
@@ -17,6 +18,14 @@ function ProjectCard({ project, index }) {
           {project.status}
         </span>
       </div>
+      {evidence && (
+        <p className="mb-2">
+          <span className={`evidence-tag evidence-${project.evidence}`}>
+            <span className="sr-only">How finished it is: </span>
+            {evidence.label}
+          </span>
+        </p>
+      )}
       <p className="text-sm text-gray-600 dark:text-gray-400 mb-3">
         <span className="font-pixel text-[0.65rem] text-pink-700 dark:text-pink-300">my role:</span> {project.role}
         {project.org && <> · {project.org}</>}
@@ -84,6 +93,17 @@ export default function Projects() {
           <ProjectCard key={project.title} project={project} index={i} />
         ))}
       </div>
+      <h3 id="evidence-legend-title" className="font-pixel text-xs text-pink-700 dark:text-pink-300 mb-2">
+        What the labels mean
+      </h3>
+      <dl className="evidence-legend text-sm text-gray-700 dark:text-gray-400 mb-4" aria-labelledby="evidence-legend-title">
+        {Object.entries(evidenceLabels).map(([key, e]) => (
+          <div key={key} className="flex items-center gap-2">
+            <dt className={`evidence-tag evidence-${key}`}>{e.label}</dt>
+            <dd>{e.text}</dd>
+          </div>
+        ))}
+      </dl>
       <p className="text-sm text-gray-700 dark:text-gray-400">
         Want something smaller and sillier? Try the{" "}
         <a className="retro-link" href={links.playground}>sticker playground</a>{" "}
